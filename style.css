@@ -29,9 +29,11 @@ h1{font:700 clamp(26px,4vw,38px)/1 'Oswald',sans-serif;text-transform:uppercase;
 .thumb-wrap.books img{object-fit:contain;padding:10px}
 .thumb-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:11px 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--text-dim)}
 .rank-pill{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font:500 15px 'IBM Plex Mono',monospace}
-.fav-toggle,.row-fav{cursor:pointer}.fav-toggle{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:6px;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.fav-toggle,.row-fav{cursor:pointer}.fav-toggle{position:absolute;left:8px;top:8px;z-index:3;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
 .fav-input{position:absolute;opacity:0;pointer-events:none}
 .fav-star{font-size:18px;color:#C3CDD8}.fav-input:checked+.fav-star{color:#F2A93B}
+.fav-toggle .fav-star{font-size:20px;line-height:1;color:var(--text-dim);transition:color .15s ease,transform .15s ease}.fav-toggle .fav-input:checked+.fav-star{color:#F2A93B;transform:scale(1.1)}.fav-toggle .fav-input:focus-visible+.fav-star{outline:2px solid var(--blue);border-radius:4px}
+@media(prefers-reduced-motion:reduce){.fav-toggle .fav-star{transition:none}}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .title{font:600 15px/1.25 'Inter',sans-serif;margin:0}
 .author{margin:0;font-size:12.5px;color:var(--blue)}

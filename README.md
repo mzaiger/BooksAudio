@@ -2,7 +2,7 @@
 
 The top 100 books, audio books and podcasts on Apple's charts, on one page. Pick a source, choose when each item launched (1, 2, 3, 6 or 12 months, or All), switch between tiles and rows, and sort by ranking or newest. Every item links out to Amazon, Barnes & Noble, Audible, Spotify, YouTube and more.
 
-It is a plain static site: `index.html`, `app.js`, `style.css` and three JSON files, with no build step, no API keys and no dependencies. A small Python script rebuilds the JSON, and GitHub Actions runs it every 6 hours.
+It is a plain static site: `index.html`, `app.js`, `style.css` and three JSON files, with no build step, no API keys and no dependencies. A small Python script rebuilds the JSON, and GitHub Actions runs it every hour.
 
 **Live:** `https://marcitech.is-a.dev/BooksAudio/`
 
@@ -16,7 +16,7 @@ Three source tabs, each with the current top 100 from Apple's US charts:
 | Audio Books | Top Audiobooks | Publication date |
 | Podcasts | Top Podcasts | Date of the earliest episode found in the show's feed |
 
-Each tile has the cover, title, author, a description (four lines, with See more / See less), the launch date, the real Apple chart position ("Apple #12 chart"), a favorite star (top left), a rank pill (top right) and the link buttons.
+Each tile has the cover, title, author, a description (four lines, with See more / See less), the launch date, the real Apple chart position ("Apple #12 chart"), a favorite star in a circle (top left), a rank pill (top right) and the link buttons.
 
 - **Month filter.** 1, 2, 3, 6, 12 months or All (3 months by default). The rank pill is the position among items launched in the last 12 months, so a 1 month view can show items like #34. All is the current top 100 chart whatever the launch date. The "Apple #" at the bottom of a tile is always the real chart position.
 - **Layout and Sort.** Tiles or Rows (a table with the rank column first), sorted by Ranking or Newest.
@@ -47,7 +47,7 @@ The Apple buttons open the item's own Apple page. The others are searches for th
   4. Works out each item's rank for every month window.
 
   If a chart still fails, the script keeps that tab's old file and updates the others.
-- **`.github/workflows/update.yml`** runs the script every 6 hours and on demand (Actions tab, then Run workflow), using Python 3.12. If anything in `data/` changed, it commits as `github-actions[bot]` with the message "Update charts", retrying the push up to 5 times in case another run pushed first. Runs never overlap, and no secrets are needed.
+- **`.github/workflows/update.yml`** runs the script every hour (at 37 minutes past, because GitHub delays and sometimes skips runs at the very start of an hour) and on demand (Actions tab, then Run workflow), using Python 3.12. If anything in `data/` changed, it commits as `github-actions[bot]` with the message "Update charts", retrying the push up to 5 times in case another run pushed first. Runs never overlap, and no secrets are needed.
 
 ### Data format
 
