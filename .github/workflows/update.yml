@@ -1,6 +1,6 @@
 name: Update charts
 on:
-  schedule: [{ cron: "0 */6 * * *" }]
+  schedule: [{ cron: "0 * * * *" }]
   workflow_dispatch:
 permissions:
   contents: write
