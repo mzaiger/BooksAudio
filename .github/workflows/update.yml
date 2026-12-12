@@ -1,8 +1,12 @@
 name: Update charts
 on:
-  # every hour, at :37 (GitHub delays and sometimes skips scheduled runs at the very start of an hour, so not :00)
-  schedule: [{ cron: "37 * * * *" }]
-  workflow_dispatch:
+  schedule:
+    # Every 4 hours, on the hour (00:00/04:00/08:00/... UTC). GitHub
+    # Actions cron is always UTC and doesn't shift with Central time's own
+    # DST, so the actual Central-time hours this lands on drift by an hour
+    # for part of the year -- still 6 evenly-spaced runs a day either way.
+    - cron: "0 */4 * * *"
+  workflow_dispatch: {}  # lets you trigger a manual run from the Actions tab
 permissions:
   contents: write
 concurrency: { group: update-charts, cancel-in-progress: false }
