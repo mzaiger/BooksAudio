@@ -1,6 +1,7 @@
 name: Update charts
 on:
-  schedule: [{ cron: "0 * * * *" }]
+  # every hour, at :37 (GitHub delays and sometimes skips scheduled runs at the very start of an hour, so not :00)
+  schedule: [{ cron: "37 * * * *" }]
   workflow_dispatch:
 permissions:
   contents: write
