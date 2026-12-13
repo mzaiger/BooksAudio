@@ -5,7 +5,7 @@ on:
     # Actions cron is always UTC and doesn't shift with Central time's own
     # DST, so the actual Central-time hours this lands on drift by an hour
     # for part of the year -- still 6 evenly-spaced runs a day either way.
-    - cron: "0 */4 * * *"
+    - cron: "17 */4 * * *"
   workflow_dispatch: {}  # lets you trigger a manual run from the Actions tab
 permissions:
   contents: write
